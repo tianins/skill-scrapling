@@ -1,21 +1,33 @@
 ﻿---
 name: scrapling
 description: |
-  使用 scrapling 进行网页抓取和数据提取。根据目标网站特征自动选择最佳 Fetcher，
-  生成并执行 Python 脚本完成任务。Use when:
-  (1) 抓取/爬取网页内容或数据（scrape, crawl, fetch page, extract data）
-  (2) 需要绕过 Cloudflare/WAF 等反爬保护
-  (3) 登录后抓取受保护页面
-  (4) 解析已有 HTML 提取结构化数据
-  (5) 用户提供 URL 并要求获取页面内容或特定元素
-  (6) 批量采集多个页面
+  使用 scrapling 进行网页抓取和数据提取，根据目标网站特征自动选择最佳 Fetcher 并生成 Python 脚本完成任务。
+
+  Use when:
+  - 抓取/爬取网页内容或数据
+  - 需要绕过 Cloudflare/WAF 等反爬保护
+  - 登录后抓取受保护页面
+  - 解析已有 HTML 提取结构化数据
+  - 用户提供 URL 并要求获取页面内容或特定元素
+  - 批量采集多个页面
 allowed-tools: Bash(python*), Bash(pip*), Bash(uv*), Bash(scrapling*)
 ---
 
 # Scrapling 网页抓取 Skill
 
-## 步骤 0：检查版本
+## 步骤 0：检查本地环境与版本
 
+**先查 `references/env.local.md`**：如果存在，说明已有持久化 venv，直接使用其中路径，跳过安装。
+
+> 首次使用建议创建持久化 venv，避免每次任务重复安装：
+> ```powershell
+> python -m venv "$HOME\Documents\Codex\.scrapling-env"
+> & "$HOME\Documents\Codex\.scrapling-env\Scripts\python.exe" -m pip install "scrapling[fetchers]"
+> & "$HOME\Documents\Codex\.scrapling-env\Scripts\python.exe" -c "from scrapling.cli import main; main(['install'])"
+> ```
+> 然后将路径写入 `references/env.local.md`。模板见 `references/env.local.example.md`。
+
+验证安装：
 ```bash
 python -c "import scrapling; print(scrapling.__version__)"
 ```
@@ -133,4 +145,4 @@ CLI 无法满足复杂登录、多页流程、结构化字段或复用代码时�
 | `references/cookie-vault.md` | 需要登录 cookie 时查阅 — 只存模板 / 字段名；真实值用 `references/cookie-vault.local.md` |
 | `references/maintenance.md` | 安装/升级/依赖问题时查阅 — 安装层级和验证命令 |
 | `references/upstream-map.md` | 需要 CLI quick path、官方 skill 对齐、Spider / adaptive / MCP / proxy 等高级能力时查阅 |
-| `references/env.local.md` | **每次使用前先查阅** —— 本地持久化 venv 路径、scrapling CLI 位置、已安装版本 |
+| `references/env.local.md` | **每次使用前先查阅** — 本地持久化 venv 路径、scrapling CLI 位置、已安装版本 |
