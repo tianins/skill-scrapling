@@ -1,0 +1,21 @@
+﻿# Local environment config (contains personal paths)
+references/env.local.md
+references/*.local.md
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Virtual environments
+venv/
+.venv/
+.conda/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
